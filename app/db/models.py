@@ -25,3 +25,13 @@ class CatchModel(Base):
     technique_detail: Mapped[str | None] = mapped_column(String, nullable=True)
     depth_m: Mapped[float | None] = mapped_column(Float, nullable=True)
     notes: Mapped[str | None] = mapped_column(String, nullable=True)
+
+
+class CatchWeatherSnapShotModel(Base):
+    __tablename__ = "weathersnapshots"
+
+    catch_id: Mapped[str] = mapped_column(String, primary_key=True)
+    observed_at: Mapped[datetime] = mapped_column(DateTime)
+    lat: Mapped[float] = mapped_column(Float)
+    lon: Mapped[float] = mapped_column(Float)
+    # Weather variables to come here
